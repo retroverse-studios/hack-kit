@@ -10,6 +10,7 @@ function unwrap(m) {
 }
 const Stellerator = unwrap(stelleratorModule);
 const VOLUME = 0.5;
+const TYPES = { '3E': 'bankswitch_3E', F8: 'bankswitch_8k_F8', F6: 'bankswitch_16k_F6', F4: 'bankswitch_32k_F4', '4K': 'vanilla_4k', '2K': 'vanilla_2k' };
 
 window.Player = {
   mount({ canvas, worker, keys }) {
@@ -20,7 +21,7 @@ window.Player = {
     });
     return {
       async start(rom, { pal, scheme }) {
-        const state = await s.run(rom, pal ? 'pal' : 'ntsc', { cartridgeType: scheme === '0840' ? 'bankswitch_8k_econobanking' : 'bankswitch_8k_F8' });
+        const state = await s.run(rom, pal ? 'pal' : 'ntsc', { cartridgeType: TYPES[scheme] });
         if (state === 'error') throw s.lastError() || new Error('it gave no reason');
         s.resize();
       },

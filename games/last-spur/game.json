@@ -26,7 +26,7 @@
         { "id": "shipped", "name": "Changes as it should" },
         { "id": "morning", "name": "Always morning", "at": 2 },
         { "id": "noon", "name": "Always noon", "at": 6 },
-        { "id": "dusk", "name": "Always dusk", "at": 13 },
+        { "id": "dusk", "name": "Always sunset", "at": 10 },
         { "id": "night", "name": "Always night", "at": 18 }
       ] }
   ],

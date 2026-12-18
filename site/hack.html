@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hack a game · Hack Kit</title>
+<meta name="description" content="Change the colours and a few numbers in a RetroVerse Atari 2600 game, play it in your browser, and save your own cartridge.">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a class="home" href="index.html"><span class="mark">▚</span> Hack Kit</a>
+  <nav><a href="index.html#games">Games</a><a href="index.html#how">How it works</a><a href="ai-use.html">How AI is used</a></nav>
+</div></header>
+
+<main class="in">
+  <section class="hack-head">
+    <p class="over">Hack Kit · Atari 2600</p>
+    <h1>Hack <span id="game-name">a game</span></h1>
+    <p id="blurb"></p>
+    <p class="small">Change what you like, watch it in the pictures, then play it. Everything happens in your browser: nothing you make is sent anywhere. The game is unchanged on <a id="game-site" href="index.html#games">its own page</a>.</p>
+  </section>
+
+  <div class="bench">
+    <div class="left">
+      <div class="tv-shell" id="screen" tabindex="0" aria-label="The game's screen. Click it, then use the arrow keys and Space.">
+        <canvas id="tv"></canvas>
+        <div class="tv-cover" id="cover">
+          <button class="btn primary" id="power" type="button">Play your hack</button>
+          <span class="small" id="status">Click the screen to use the arrow keys and Space, or plug in a gamepad.</span>
+        </div>
+      </div>
+      <div class="switches" role="group" aria-label="Console switches">
+        <button class="btn" id="select" type="button" disabled>SELECT</button>
+        <button class="btn" id="reset" type="button" disabled>RESET</button>
+        <button class="btn" id="sound" type="button">Sound on</button>
+        <button class="btn" id="again" type="button" disabled>Play again with changes</button>
+      </div>
+      <p class="note" id="again-note" hidden>You have changed things since this started. They show when you play again.</p>
+
+      <h2>How it looks</h2>
+      <div class="scenes loading" id="scenes"></div>
+      <p class="note" id="scene-note">Each picture is the cartridge as you have it now, a moment into that scene.</p>
+
+      <h2>Your hack</h2>
+      <p id="describe" class="describe"></p>
+      <div class="keep">
+        <button class="btn primary" id="save" type="button">Save the cartridge</button>
+        <button class="btn" id="copy" type="button">Copy a link to this hack</button>
+        <button class="btn" id="suggest" type="button">Suggest it for the game</button>
+        <button class="btn" id="plain" type="button">Start again</button>
+        <span id="copied" class="small" aria-live="polite"></span>
+      </div>
+      <p class="note">The link holds your choices, not a cartridge, so anyone who opens it sees the same hack. "Suggest it" opens an issue on the game's GitHub page with your choices filled in, for you to send if you want to.</p>
+    </div>
+
+    <div class="right">
+      <h2>Ready-made looks</h2>
+      <div class="looks" id="looks"></div>
+      <h2>Colours</h2>
+      <div id="colours"></div>
+      <h2>Numbers</h2>
+      <div id="numbers"></div>
+      <h2>Time</h2>
+      <div id="locks"></div>
+    </div>
+  </div>
+</main>
+
+<footer><div class="in">
+  <p>Made with generative AI models, under the direction of Michael Borck. <a href="ai-use.html">How AI is used</a> says what they did and how the work is checked.</p>
+  <p>The emulator is <a href="https://github.com/6502ts/6502.ts">6502.ts</a> by Christian Speckner (MIT); <a href="licences.txt">licences</a>. Hack Kit is MIT: <a href="https://github.com/retroverse-studios/hack-kit">github.com/retroverse-studios/hack-kit</a>. A <a href="https://retroverse.studio/">RetroVerse Studios</a> project.</p>
+</div></footer>
+<script src="hack.js"></script>
+</body>
+</html>
