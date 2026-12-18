@@ -27,3 +27,17 @@ The model's answer: the page does the same job for every game (read a list of wh
 ### 3. Build it
 
 "Okay, can we build the hack-kit, same process, put under git control, keep a journal, push to GitHub, commit frequently, add a landing page. I just add a CNAME record hack-kit.retroverse.studio."
+
+### 4. The build
+
+The model looked at how Title Cart and the *Mind the Walls* patch page were made and reused their emulator parts (6502.ts) for the page.
+
+**Finding what is safe.** It read Last Spur's source for colour tables, and checked that each one it picked is only ever loaded as a colour, so changing it cannot change how the game plays. 103 tables made the list, in six groups: title, sky, land, horse and rider, town, showdown. None appears twice in the cartridge. Two easy numbers came out of the reading: the starting money (a `lda #35` in the new-game code) and the table that turns the hour into the ride's sky, which can be filled with one hour to hold the time of day still. It looked at horse stamina and canteen size too and left them out: the same tables set the bigger horses and canteens bought later, and a Trail Log rebuilds them from another table, so a change there would not hold.
+
+**Where the bytes are.** Last Spur is a 64K 3E cartridge, where many banks share one address, so the symbol file cannot say which bank a label is in. The assembler's listing gives the place in the file instead. `tools/list.mjs` finds each label there, reads the bytes the source gives, and refuses unless the ROM holds exactly those. The list keeps those bytes, and the page checks them again before writing. This stands in for the brief's idea of marking a changed cartridge's saves: for these values a save means the same in a changed cartridge as in the shipped one, so no mark was needed.
+
+**Checking it.** `make test` plays each ready-made look, each time of day and the extreme money values beside the shipped game for about 3,900 frames of the same presses (into the game, then 60 random moves with SELECT for the map now and then). Every frame had the same number of lines as the shipped game's, and nothing crashed. It also draws each scene and checks that it changed.
+
+**What the model got wrong.** The first "always dusk" was picked by the hour and came out almost the same as night; seeing the pictures, it moved it to "always sunset", two hours earlier. The page first asked its picture worker for pictures before the worker had the game, and showed an error under them; the browser test caught it. The browser test itself first compared the saved file against a link read before the last change.
+
+**The page.** One page for any game with a list: `hack.html?game=last-spur`. Ready-made looks; for each colour group a tint, a turn of the hues and a brightness; the money; the time of day. Pictures of the title, the ride and a town redraw as the sliders move (a console with no window for each, kept at that scene, takes the new bytes and draws a few frames). The cartridge plays in the page, saves as a file, and the choices go in the link. "Suggest it for the game" opens a new issue on the game's GitHub page with the choices filled in; nothing is sent unless the visitor sends it. A browser test checks that the page asks for nothing outside the site.

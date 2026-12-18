@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hack Kit · change our Atari 2600 games in your browser</title>
+<meta name="description" content="Change the colours and a few numbers in RetroVerse Atari 2600 games, play the result in your browser, and save your own cartridge.">
+<meta property="og:title" content="Hack Kit">
+<meta property="og:description" content="Change our Atari 2600 games, play the result, keep the cartridge.">
+<meta property="og:image" content="https://hack-kit.retroverse.studio/assets/last-spur-looks.png">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a class="home" href="index.html"><span class="mark">▚</span> Hack Kit</a>
+  <nav><a href="#games">Games</a><a href="#how">How it works</a><a href="ai-use.html">How AI is used</a></nav>
+</div></header>
+
+<main class="in">
+  <section class="hero">
+    <div>
+      <p class="over">RetroVerse Studios · Atari 2600</p>
+      <h1>Hack Kit</h1>
+      <p class="lead">Change our Atari 2600 games, play the result, and keep the cartridge.</p>
+      <p>Pick a game, turn its sky sepia or its horse blue, fix the time of day, give yourself more money to start with. The pictures change as you go. Then play it here, or save the cartridge for Stella or a real console.</p>
+      <p class="small">It all happens in your browser. Nothing you make is sent anywhere.</p>
+      <div class="actions">
+        <a class="btn primary" href="hack.html?game=last-spur">Hack Last Spur</a>
+        <a class="btn" href="#how">How it works</a>
+      </div>
+    </div>
+    <figure style="margin:0">
+      <img class="strip" src="assets/last-spur-looks.png" alt="The ride in Last Spur five times: as shipped, sepia, moonlit, with its hues turned, and grey">
+      <figcaption class="caption">Last Spur's ride: as shipped, sepia, moonlit, strange planet, old television.</figcaption>
+    </figure>
+  </section>
+
+  <section id="games">
+    <h2>Games</h2>
+    <div class="cards">
+      <article class="card">
+        <img src="assets/last-spur.png" alt="Last Spur: a rider on a horse facing a desert of mesas and a telegraph pole under a blue sky">
+        <div class="body">
+          <h3>Last Spur</h3>
+          <p>An open-world Western. Ride a closing frontier, camp at dusk, and follow a dead telegraph wire north.</p>
+          <p class="small">Colours of the title, sky, land, horse, towns and showdowns. Starting money. A fixed time of day on the ride.</p>
+          <div class="actions">
+            <a class="btn primary" href="hack.html?game=last-spur">Hack now</a>
+            <a class="btn" href="https://last-spur.retroverse.studio/">Play the original</a>
+          </div>
+        </div>
+      </article>
+      <article class="card soon">
+        <div class="body">
+          <h3>More to come</h3>
+          <p>Each game joins when it has a list of what is safe to change. The rest of the RetroVerse games are at <a href="https://2600.retroverse.studio/">2600.retroverse.studio</a>.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><h3>Each game lists what may change</h3><p>When a game is built, the assembler says where every table went. The kit reads that and keeps a list of the colours and numbers that are safe to change, and what each one held.</p></div>
+      <div><h3>You change it</h3><p>The page shows a control for each thing on the list, and draws each scene of the game as you go, with the same emulator it plays in.</p></div>
+      <div><h3>It checks before it writes</h3><p>Every byte is checked against the list before it is changed. A list made for another version of a game cannot change the wrong thing.</p></div>
+    </div>
+
+    <div class="two">
+      <div>
+        <h2>What you can change</h2>
+        <ul>
+          <li>Colours, a whole part of the game at a time: a tint, the hues turned round the console's palette, brighter or darker.</li>
+          <li>Numbers the game starts with, inside a safe range.</li>
+          <li>Things that can be held still, such as the time of day.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>What you can't, and why</h2>
+        <ul>
+          <li>The size of the map, the number of towns, the story's words. These are built into the code and the way the cartridge is laid out, so changing them means changing the source.</li>
+          <li>For bigger changes, the source of every game is on GitHub under the MIT licence. Fork it.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Share it, or suggest it</h2>
+    <p>Every hack has a link that holds your choices, so anyone who opens it sees the same thing. If you think a hack would suit the game itself, "Suggest it for the game" opens an issue on the game's GitHub page with your choices filled in, for you to send if you want to.</p>
+    <p class="small">Please say who made a hack you share. A saved cartridge is yours to play; the game it comes from keeps its licence.</p>
+  </section>
+
+  <section id="who">
+    <h2>Who made this, and how</h2>
+    <p>I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who worked out the hardware, wrote the emulators and shared what they knew are.</p>
+    <p>The code, the page and the words here were written by generative AI models under my direction. <a href="ai-use.html">How AI is used</a> says what they did, what they did not, and how the work is checked. The way of working is the subject of the book <a href="https://michael-borck.github.io/design-the-game-direct-ai/"><em>Design the Game, Direct the AI</em></a>.</p>
+  </section>
+</main>
+
+<footer><div class="in">
+  <p>Michael Borck · <a href="https://retroverse.studio/">RetroVerse Studios</a> · More games at <a href="https://2600.retroverse.studio/">2600.retroverse.studio</a> and <a href="https://worlds.retroverse.studio/">worlds.retroverse.studio</a>.</p>
+  <p>The emulator is <a href="https://github.com/6502ts/6502.ts">6502.ts</a> by Christian Speckner (MIT); <a href="licences.txt">licences</a>. Hack Kit is MIT: <a href="https://github.com/retroverse-studios/hack-kit">github.com/retroverse-studios/hack-kit</a>.</p>
+</div></footer>
+</body>
+</html>

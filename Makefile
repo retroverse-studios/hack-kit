@@ -1,6 +1,7 @@
 #   make           the page's scripts in site/, and each game's list
 #   make test      plays every ready-made look beside the game as shipped
 #   make serve     look at the site at http://localhost:8610
+#   make test-page with `make serve` running, tries the page in a Chrome with no window
 #
 # You need Node, and each game's repo built beside this one (../last-spur/rom/build/), since
 # the lists are made from the assembler's listing.
@@ -27,7 +28,10 @@ build/rig.mjs build/hack.mjs: $(wildcard src/*.js) node_modules
 test: all build/rig.mjs build/hack.mjs
 	for g in $(GAMES); do node tools/test.mjs $$g || exit 1; done
 
+test-page: all build/hack.mjs
+	node tools/test-page.mjs
+
 serve: all
 	python3 -m http.server 8610 -d site
 
-.PHONY: all test serve
+.PHONY: all test test-page serve

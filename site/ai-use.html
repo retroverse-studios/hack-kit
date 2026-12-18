@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How AI is used to make Hack Kit · Hack Kit</title>
+<meta name="description" content="Some people in the Atari 2600 scene would rather not use or support things made with AI. This page is here so they can decide with the facts in front of them. It will be updated as the work goes on.">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a class="home" href="index.html"><span class="mark">▚</span> Hack Kit</a>
+  <nav><a href="index.html#games">Games</a><a href="index.html#how">How it works</a><a href="ai-use.html">How AI is used</a></nav>
+</div></header>
+<div class="doc-head"><div class="in">
+  <h1>How AI is used to make Hack Kit</h1>
+  
+</div></div>
+<main class="in doc-wrap">
+  
+  <article class="doc">
+<p>Some people in the Atari 2600 scene would rather not use or support things made with AI. This page is here so they can decide with the facts in front of them. It will be updated as the work goes on.</p>
+<h2 id="what-generative-ai-models-did">What generative AI models did</h2>
+<ul>
+<li><strong>Design.</strong> Proposed one shared page in place of a page per game, the list each game ships, and which values are safe to change.</li>
+<li><strong>Code.</strong> Wrote all of it: the page, the tool that makes each game's list from the assembler's listing, and the tests.</li>
+<li><strong>Text.</strong> Wrote the page, this file and the other documents.</li>
+<li><strong>Tests.</strong> Ran the changed cartridges in an emulator with no window, beside the unchanged ones, and checked the results.</li>
+</ul>
+<p>There is no new art or sound. The colours you can pick are the console's own.</p>
+<h2 id="what-i-did">What I did</h2>
+<p>I had the idea of letting players change my games, after the <em>Combat</em> and <em>Berzerk</em> pages and Title Cart did something like it for old cartridges. I asked which changes would be easy, risky or fun, and kept it to the easy ones. I asked for a "Hack now" link beside "Play now" on the game pages. <a href="journal.html"><code>JOURNAL.md</code></a> records it as it happened.</p>
+<h2 id="what-ai-did-not-make">What AI did not make</h2>
+<p>The tools: the <a href="https://dasm-assembler.github.io/">dasm</a> assembler, the <a href="https://stella-emu.github.io/">Stella</a> emulator, and <a href="https://github.com/6502ts/6502.ts">6502.ts</a> by Christian Speckner, which is also the emulator inside the page. The licences of the packages the page uses are at its foot.</p>
+<p>The knowledge: how the 2600 makes its colours, and the 3E way of switching banks, come from people who worked them out and wrote them down.</p>
+<p>The games the kit changes are my own, made the same way, and each one has its own statement.</p>
+<h2 id="how-the-work-is-checked">How the work is checked</h2>
+<p>I check the work by playing it. I play every game in Stella, in the browser, and from a Harmony cartridge on a real Atari 2600, early in the build and again when it is finished. I also have an UnoCart and a Wi-Fi cartridge and plan to test on those next. I do not review the code line by line; the automated checks below do that job.</p>
+<p><code>make test</code> plays each game's changed cartridges beside the unchanged one, with the same presses of the joystick, and checks that every frame still has the right number of lines and that nothing crashes. Before the page changes a byte, it checks that the byte is the one the list expects, so a list made for another version of a game cannot change the wrong thing.</p>
+<p>Mistakes may remain. If you find one, please <a href="https://github.com/retroverse-studios/hack-kit/issues">open an issue</a> or send a pull request.</p>
+<h2 id="the-project-history">The project history</h2>
+<p>The folder has been under git since the first day. Commits a model helped with carry a co-author line. Treat the whole project as made with AI help.</p>
+<p>More of this kind of work is at <a href="https://2600.retroverse.studio/">2600.retroverse.studio</a> and <a href="https://worlds.retroverse.studio/">worlds.retroverse.studio</a>, and the way of working is the subject of the book <a href="https://michael-borck.github.io/design-the-game-direct-ai/"><em>Design the Game, Direct the AI</em></a>.</p>
+
+  </article>
+</main>
+<footer><div class="in"><p>Made from <code>AI-USE.md</code> in the <a href="https://github.com/retroverse-studios/hack-kit">repository</a>.</p></div></footer>
+</body>
+</html>

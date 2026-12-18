@@ -13,7 +13,7 @@ let list, rom, hack, shownDeep = '', playing = false, playedLink = null;
 
 // ---------- the scenes, drawn by a worker
 const scenes = new Worker('scenes.js');
-let asked = 0, busy = false, waiting = false;
+let asked = 0, busy = true, waiting = false;              // busy until the worker has the game
 const deepKey = () => JSON.stringify([hack.numbers, hack.locks]);
 function redraw() {
   if (busy) { waiting = true; return; }
@@ -24,6 +24,7 @@ function redraw() {
 scenes.onmessage = ({ data }) => {
   busy = false;
   if (data.error) { $('#scene-note').textContent = 'The pictures could not be drawn: ' + data.error; return; }
+  $('#scene-note').textContent = 'Each picture is the cartridge as you have it now, a moment into that scene.';
   for (const p of data.done) {
     const c = document.getElementById('scene-' + p.id); if (!c) continue;
     c.height = p.h; c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(p.px.buffer), 160, p.h), 0, 0);
@@ -149,7 +150,7 @@ async function start() {
   for (const sc of list.scenes) $('#scenes').append(el('figure', {}, el('canvas', { id: 'scene-' + sc.id, width: 160, height: 200 }), el('figcaption', {}, sc.name)));
   hack = fromLink(list, location.hash);
   controls(); changed();
-  busy = true; shownDeep = deepKey();
+  shownDeep = deepKey(); waiting = false;
   scenes.postMessage({ job: 'begin', id: ++asked, list, rom, hack });
   $('#power').addEventListener('click', () => { $('#power').disabled = true; $('#status').textContent = 'Starting the cartridge…'; play().catch((e) => { $('#power').disabled = false; $('#status').textContent = 'The emulator could not start: ' + e.message; }); });
   $('#again').addEventListener('click', () => play());

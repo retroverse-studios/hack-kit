@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{plainTitle}} · Hack Kit</title>
+<meta name="description" content="{{description}}">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="in">
+  <a class="home" href="index.html"><span class="mark">▚</span> Hack Kit</a>
+  <nav><a href="index.html#games">Games</a><a href="index.html#how">How it works</a><a href="ai-use.html">How AI is used</a></nav>
+</div></header>
+<div class="doc-head"><div class="in">
+  <h1>{{title}}</h1>
+  {{pdf}}
+</div></div>
+<main class="in doc-wrap{{tocClass}}">
+  {{toc}}
+  <article class="doc">
+{{content}}
+  </article>
+</main>
+<footer><div class="in"><p>Made from <code>{{from}}</code> in the <a href="{{repo}}">repository</a>.</p></div></footer>
+</body>
+</html>
