@@ -46,4 +46,4 @@ The model looked at how Title Cart and the *Mind the Walls* patch page were made
 
 The repo went up as `retroverse-studios/hack-kit`, public, with GitHub Pages publishing `site/` at `hack-kit.retroverse.studio`, the DNS record Michael had added. The browser test passed against the live site over HTTPS. Seeing a picture of the landing page, the model made the strip of looks full width, since it had been squeezed beside the text.
 
-Not done in this session: a "Hack now" link on Last Spur's own page, which would change that repo.
+Michael then asked for the link on Last Spur's own page: "So now we can Play, Read (multiple), Download, Hack and Listen, lots of ways to interact." A **Hack It** button went beside **Download** at the top of last-spur.retroverse.studio, opening this page with Last Spur loaded.
