@@ -41,7 +41,8 @@ kbd { border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4p
 .link { background: none; border: 0; color: var(--brass2); font: inherit; font-size: 0.9rem; cursor: pointer; padding: 0.3em 0; text-decoration: underline; }
 
 /* landing */
-.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; padding: 56px 0 30px; }
+.hero { display: grid; grid-template-columns: 1fr; gap: 28px; padding: 50px 0 20px; }
+.hero > div { max-width: 760px; }
 .hero p.lead { font-size: 1.2rem; color: var(--ink); }
 .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 1.2em; }
 .strip { width: 100%; image-rendering: pixelated; border-radius: 10px; border: 1px solid var(--line); display: block; }
@@ -53,7 +54,7 @@ section { padding: 10px 0 20px; }
 .card .body { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 0.6em; flex: 1; }
 .card .body p { margin: 0; color: var(--dim); }
 .card .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; padding-top: 0.6em; }
-.card.soon { border-style: dashed; justify-content: center; }
+.card.soon { border-style: dashed; align-self: start; }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; counter-reset: step; }
 .steps > div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
 .steps > div::before { counter-increment: step; content: counter(step); font: 700 1.6rem var(--mono); color: var(--brass); display: block; }

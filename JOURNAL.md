@@ -41,3 +41,9 @@ The model looked at how Title Cart and the *Mind the Walls* patch page were made
 **What the model got wrong.** The first "always dusk" was picked by the hour and came out almost the same as night; seeing the pictures, it moved it to "always sunset", two hours earlier. The page first asked its picture worker for pictures before the worker had the game, and showed an error under them; the browser test caught it. The browser test itself first compared the saved file against a link read before the last change.
 
 **The page.** One page for any game with a list: `hack.html?game=last-spur`. Ready-made looks; for each colour group a tint, a turn of the hues and a brightness; the money; the time of day. Pictures of the title, the ride and a town redraw as the sliders move (a console with no window for each, kept at that scene, takes the new bytes and draws a few frames). The cartridge plays in the page, saves as a file, and the choices go in the link. "Suggest it for the game" opens a new issue on the game's GitHub page with the choices filled in; nothing is sent unless the visitor sends it. A browser test checks that the page asks for nothing outside the site.
+
+### 5. Published
+
+The repo went up as `retroverse-studios/hack-kit`, public, with GitHub Pages publishing `site/` at `hack-kit.retroverse.studio`, the DNS record Michael had added. The browser test passed against the live site over HTTPS. Seeing a picture of the landing page, the model made the strip of looks full width, since it had been squeezed beside the text.
+
+Not done in this session: a "Hack now" link on Last Spur's own page, which would change that repo.
