@@ -1,0 +1,38 @@
+{
+  "name": "Last Spur",
+  "blurb": "An open-world Western. Ride a closing frontier, camp at dusk, and follow a dead telegraph wire north.",
+  "site": "https://last-spur.retroverse.studio/",
+  "repo": "https://github.com/retroverse-studios/last-spur",
+  "rom": "../last-spur/rom/build/lastspur.bin",
+  "listing": "../last-spur/rom/build/lastspur.lst",
+  "scheme": "3E",
+  "file": "last-spur.bin",
+  "colours": [
+    { "id": "title", "name": "Title screen", "tables": ["TiSkyTop", "LogoCol", "LogoBk", "PanoBk"] },
+    { "id": "sky", "name": "Sky on the ride", "tables": ["SkyB0", "SkyB1", "SkyB2", "SkyB3", "SkyB4", "SkyB5", "SkyB6", "HorizLo"] },
+    { "id": "land", "name": "Land on the ride", "tables": ["RidgeCol", "GndC0", "GndC1", "ScrubC", "MesaCol", "SmokeCol", "TowerCol"] },
+    { "id": "horse", "name": "Horse and rider", "tables": ["HorseColDay", "HorseColNgt", "CampRiderCol", "CampFireCol", "StHorseColDay", "StHorseColNgt", "StRiderMntCD", "StRiderMntCN", "StWalkColDay", "StWalkColNgt"] },
+    { "id": "town", "name": "Town street", "tables": ["StBldCLDay", "StBldCRDay", "StBldBkDay", "StBldCLSun", "StBldCRSun", "StBldBkSun", "StBldCLNgt", "StBldCRNgt", "StBldBkNgt", "StSkyBand0", "StSkyBand1", "StSkyBand2", "StSkyBand3", "StSkyBand4", "StSkyBand5", "StBwHi", "StBwLo", "StRailCol", "StRoadA", "StRoadB", "StEdgeCol", "StWireCol", "StPoleCol"] },
+    { "id": "showdown", "name": "Showdown", "tables": ["ShSkyB0", "ShSkyB1", "ShSkyB2", "ShSkyB3", "ShSkyB4", "ShSkyB5", "ShSkyB6", "ShSkyB7", "ShHorizBk", "ShGndFar", "ShGndMid", "ShGndNear", "ShSunCol", "ShPlayerCol", "ShOppCol", "ShOppTwCol"] }
+  ],
+  "numbers": [
+    { "id": "cash", "name": "Starting money", "unit": "$", "label": "BasinInitState", "line": "lda #35", "byte": 1, "min": 0, "max": 255,
+      "note": "What a new game starts with. A Trail Log or SaveKey save keeps its own money." }
+  ],
+  "locks": [
+    { "id": "time", "name": "Time of day on the ride", "tables": ["TickToSky", "TickToLight"],
+      "note": "Only the sky and the light on the ride change. Time passes as before, and towns keep their own hours.",
+      "options": [
+        { "id": "shipped", "name": "Changes as it should" },
+        { "id": "morning", "name": "Always morning", "at": 2 },
+        { "id": "noon", "name": "Always noon", "at": 6 },
+        { "id": "dusk", "name": "Always dusk", "at": 13 },
+        { "id": "night", "name": "Always night", "at": 18 }
+      ] }
+  ],
+  "scenes": [
+    { "id": "title", "name": "Title", "route": [[120, ""]] },
+    { "id": "ride", "name": "Ride", "route": [[120, ""], [10, "F"], [210, ""]] },
+    { "id": "town", "name": "Town", "route": [[120, ""], [10, "F"], [210, ""], [10, "F"], [210, ""]] }
+  ]
+}

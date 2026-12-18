@@ -1,0 +1,502 @@
+{
+ "id": "last-spur",
+ "name": "Last Spur",
+ "blurb": "An open-world Western. Ride a closing frontier, camp at dusk, and follow a dead telegraph wire north.",
+ "site": "https://last-spur.retroverse.studio/",
+ "repo": "https://github.com/retroverse-studios/last-spur",
+ "file": "last-spur.bin",
+ "scheme": "3E",
+ "size": 65536,
+ "sha256": "c00f4b3492ee34388ee737ba71c7bda4875808360961f20430173c71cf307e35",
+ "colours": [
+  {
+   "id": "title",
+   "name": "Title screen",
+   "spans": [
+    {
+     "label": "TiSkyTop",
+     "offset": 881,
+     "was": "80706252"
+    },
+    {
+     "label": "LogoCol",
+     "offset": 1036,
+     "was": "0e1e1e1c2c2a3a"
+    },
+    {
+     "label": "LogoBk",
+     "offset": 1043,
+     "was": "52524242323224"
+    },
+    {
+     "label": "PanoBk",
+     "offset": 1122,
+     "was": "36382a2a2c2c2e2e2c2a2622"
+    }
+   ]
+  },
+  {
+   "id": "sky",
+   "name": "Sky on the ride",
+   "spans": [
+    {
+     "label": "SkyB0",
+     "offset": 7256,
+     "was": "80828484848282726250607080808080"
+    },
+    {
+     "label": "SkyB1",
+     "offset": 7272,
+     "was": "82848686868484746452627080808080"
+    },
+    {
+     "label": "SkyB2",
+     "offset": 7288,
+     "was": "84868888888686765442526080808080"
+    },
+    {
+     "label": "SkyB3",
+     "offset": 7304,
+     "was": "86888a8a8a8888664444425082828282"
+    },
+    {
+     "label": "SkyB4",
+     "offset": 7320,
+     "was": "969a9c9c9c9a9a383634425082828282"
+    },
+    {
+     "label": "SkyB5",
+     "offset": 7336,
+     "was": "3aaaacacacaa9c2a2826344282828282"
+    },
+    {
+     "label": "SkyB6",
+     "offset": 7352,
+     "was": "2cacaeaeaeacac2c2a28344282828282"
+    },
+    {
+     "label": "HorizLo",
+     "offset": 7368,
+     "was": "2cacaeaeaeacac2c2a26347282828282"
+    }
+   ]
+  },
+  {
+   "id": "land",
+   "name": "Land on the ride",
+   "spans": [
+    {
+     "label": "RidgeCol",
+     "offset": 7384,
+     "was": "26262626262626242422327274747474"
+    },
+    {
+     "label": "GndC0",
+     "offset": 7424,
+     "was": "0e1c0a862a283472fa2a3680d8e8d4c2"
+    },
+    {
+     "label": "GndC1",
+     "offset": 7440,
+     "was": "0c1a088428263270f8283470d6e6d2c0"
+    },
+    {
+     "label": "ScrubC",
+     "offset": 7456,
+     "was": "0816068224223070e4243272c4d4c2b0"
+    },
+    {
+     "label": "MesaCol",
+     "offset": 7840,
+     "was": "3434343636363838383a3a3a3c3c3c3c"
+    },
+    {
+     "label": "SmokeCol",
+     "offset": 7856,
+     "was": "363804040404060606060808080a0a0a"
+    },
+    {
+     "label": "TowerCol",
+     "offset": 7872,
+     "was": "22242426222424222628282624220404"
+    }
+   ]
+  },
+  {
+   "id": "horse",
+   "name": "Horse and rider",
+   "spans": [
+    {
+     "label": "HorseColDay",
+     "offset": 8008,
+     "was": "1212121222222222222224820e0e0e440000"
+    },
+    {
+     "label": "HorseColNgt",
+     "offset": 8026,
+     "was": "282828283838383838383a8a0e0e0e480a0a"
+    },
+    {
+     "label": "CampRiderCol",
+     "offset": 8098,
+     "was": "0000828282820e0e0e0e4444000000000000"
+    },
+    {
+     "label": "CampFireCol",
+     "offset": 8116,
+     "was": "0000222436382a2c1e1e1c2c3a3836360000"
+    },
+    {
+     "label": "StHorseColDay",
+     "offset": 17262,
+     "was": "0000020202121212222200122222020000000000"
+    },
+    {
+     "label": "StHorseColNgt",
+     "offset": 17282,
+     "was": "0006080a2626282836380c2838380a0000000000"
+    },
+    {
+     "label": "StRiderMntCD",
+     "offset": 17322,
+     "was": "00000000000000000080828282820e0e44260000"
+    },
+    {
+     "label": "StRiderMntCN",
+     "offset": 17342,
+     "was": "000000000000000c0c88888a8a8a0e0e462c0a0a"
+    },
+    {
+     "label": "StWalkColDay",
+     "offset": 17442,
+     "was": "000000008080828202820e0e4426000000000000"
+    },
+    {
+     "label": "StWalkColNgt",
+     "offset": 17462,
+     "was": "00000c0c88888a8a0c8a0e0e462c0a0a00000000"
+    }
+   ]
+  },
+  {
+   "id": "town",
+   "name": "Town street",
+   "spans": [
+    {
+     "label": "StBldCLDay",
+     "offset": 16384,
+     "was": "2424242424243434343426260002122424343434343424241234343434343434343434262626"
+    },
+    {
+     "label": "StBldCRDay",
+     "offset": 16422,
+     "was": "262626262626e8e8e8e8eaea000212e8e8eaeaeaeaeae8e812eaeaeaeaeae8e8e8e8e8eaeaea"
+    },
+    {
+     "label": "StBldBkDay",
+     "offset": 16460,
+     "was": "00000000000000000000000010101012128282828282121212fefefefefeaeaeaeaeacacacac"
+    },
+    {
+     "label": "StBldCLSun",
+     "offset": 16498,
+     "was": "2222222222223232323234340010123434444444444434342044444444443434343434363636"
+    },
+    {
+     "label": "StBldCRSun",
+     "offset": 16536,
+     "was": "1212121212122424242426260010122626363636363626262036363636362626262626282828"
+    },
+    {
+     "label": "StBldBkSun",
+     "offset": 16574,
+     "was": "00000000000000000000000000000010102c2c2c2c2c1010101e1e1e1e1e2a2a2a2a36363636"
+    },
+    {
+     "label": "StBldCLNgt",
+     "offset": 16640,
+     "was": "0202020202020404040404040002020404040404040404040202020202027070707070727272"
+    },
+    {
+     "label": "StBldCRNgt",
+     "offset": 16678,
+     "was": "0202020202020404040404040002020404040404040404040204040404048080808080828282"
+    },
+    {
+     "label": "StBldBkNgt",
+     "offset": 16716,
+     "was": "00000000000000000000000000000000002c2c2c2c2c00000072727272727070707080808080"
+    },
+    {
+     "label": "StSkyBand0",
+     "offset": 16868,
+     "was": "847200"
+    },
+    {
+     "label": "StSkyBand1",
+     "offset": 16871,
+     "was": "865200"
+    },
+    {
+     "label": "StSkyBand2",
+     "offset": 16874,
+     "was": "964480"
+    },
+    {
+     "label": "StSkyBand3",
+     "offset": 16877,
+     "was": "984680"
+    },
+    {
+     "label": "StSkyBand4",
+     "offset": 16880,
+     "was": "9a3680"
+    },
+    {
+     "label": "StSkyBand5",
+     "offset": 16883,
+     "was": "ac3680"
+    },
+    {
+     "label": "StBwHi",
+     "offset": 16886,
+     "was": "262422"
+    },
+    {
+     "label": "StBwLo",
+     "offset": 16889,
+     "was": "221210"
+    },
+    {
+     "label": "StRailCol",
+     "offset": 16892,
+     "was": "020000"
+    },
+    {
+     "label": "StRoadA",
+     "offset": 16895,
+     "was": "fa2a80"
+    },
+    {
+     "label": "StRoadB",
+     "offset": 16898,
+     "was": "f82870"
+    },
+    {
+     "label": "StEdgeCol",
+     "offset": 16901,
+     "was": "e62400"
+    },
+    {
+     "label": "StWireCol",
+     "offset": 16904,
+     "was": "020006"
+    },
+    {
+     "label": "StPoleCol",
+     "offset": 16907,
+     "was": "120204"
+    }
+   ]
+  },
+  {
+   "id": "showdown",
+   "name": "Showdown",
+   "spans": [
+    {
+     "label": "ShSkyB0",
+     "offset": 26624,
+     "was": "867200"
+    },
+    {
+     "label": "ShSkyB1",
+     "offset": 26627,
+     "was": "966270"
+    },
+    {
+     "label": "ShSkyB2",
+     "offset": 26630,
+     "was": "985260"
+    },
+    {
+     "label": "ShSkyB3",
+     "offset": 26633,
+     "was": "9a4452"
+    },
+    {
+     "label": "ShSkyB4",
+     "offset": 26636,
+     "was": "ac3642"
+    },
+    {
+     "label": "ShSkyB5",
+     "offset": 26639,
+     "was": "fe3834"
+    },
+    {
+     "label": "ShSkyB6",
+     "offset": 26642,
+     "was": "1e2a26"
+    },
+    {
+     "label": "ShSkyB7",
+     "offset": 26645,
+     "was": "2e1e28"
+    },
+    {
+     "label": "ShHorizBk",
+     "offset": 26648,
+     "was": "ac2c38"
+    },
+    {
+     "label": "ShGndFar",
+     "offset": 26654,
+     "was": "fc2c38"
+    },
+    {
+     "label": "ShGndMid",
+     "offset": 26657,
+     "was": "fa2a36"
+    },
+    {
+     "label": "ShGndNear",
+     "offset": 26660,
+     "was": "f82826"
+    },
+    {
+     "label": "ShSunCol",
+     "offset": 26663,
+     "was": "1e1e2e"
+    },
+    {
+     "label": "ShPlayerCol",
+     "offset": 27030,
+     "was": "00000000000080808082828280828202002682820c0e0e0e442626000000"
+    },
+    {
+     "label": "ShOppCol",
+     "offset": 27060,
+     "was": "00000000000000000000020200020200000c020000020202442626000000"
+    },
+    {
+     "label": "ShOppTwCol",
+     "offset": 27090,
+     "was": "000000000000000000000202000202001e0e1e00000202460e0000000000"
+    }
+   ]
+  }
+ ],
+ "numbers": [
+  {
+   "id": "cash",
+   "name": "Starting money",
+   "unit": "$",
+   "min": 0,
+   "max": 255,
+   "note": "What a new game starts with. A Trail Log or SaveKey save keeps its own money.",
+   "offset": 8749,
+   "was": 35
+  }
+ ],
+ "locks": [
+  {
+   "id": "time",
+   "name": "Time of day on the ride",
+   "note": "Only the sky and the light on the ride change. Time passes as before, and towns keep their own hours.",
+   "options": [
+    {
+     "id": "shipped",
+     "name": "Changes as it should"
+    },
+    {
+     "id": "morning",
+     "name": "Always morning",
+     "at": 2
+    },
+    {
+     "id": "noon",
+     "name": "Always noon",
+     "at": 6
+    },
+    {
+     "id": "dusk",
+     "name": "Always dusk",
+     "at": 13
+    },
+    {
+     "id": "night",
+     "name": "Always night",
+     "at": 18
+    }
+   ],
+   "spans": [
+    {
+     "label": "TickToSky",
+     "offset": 11270,
+     "was": "00010203040505060708090a0b0c0d0e0f0f0e0d0c0c0b00"
+    },
+    {
+     "label": "TickToLight",
+     "offset": 11294,
+     "was": "000000000000000001010102020303030303030303030200"
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "title",
+   "name": "Title",
+   "route": [
+    [
+     120,
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "ride",
+   "name": "Ride",
+   "route": [
+    [
+     120,
+     ""
+    ],
+    [
+     10,
+     "F"
+    ],
+    [
+     210,
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "town",
+   "name": "Town",
+   "route": [
+    [
+     120,
+     ""
+    ],
+    [
+     10,
+     "F"
+    ],
+    [
+     210,
+     ""
+    ],
+    [
+     10,
+     "F"
+    ],
+    [
+     210,
+     ""
+    ]
+   ]
+  }
+ ]
+}

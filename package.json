@@ -1,0 +1,10 @@
+{
+  "name": "hack-kit-page",
+  "private": true,
+  "type": "module",
+  "description": "Builds the Hack Kit page. The emulator is 6502.ts (MIT)",
+  "license": "MIT",
+  "scripts": { "build": "make" },
+  "dependencies": { "6502.ts": "1.1.4", "worker-rpc": "0.2.0" },
+  "devDependencies": { "esbuild": "0.24.2" }
+}
