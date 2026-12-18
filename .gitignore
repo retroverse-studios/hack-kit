@@ -1,0 +1,11 @@
+# macOS droppings, and the AppleDouble files exFAT makes
+.DS_Store
+._*
+
+# full session records: private, kept on this machine only
+journal-raw/
+
+# build output
+build/
+node_modules/
+__pycache__/
