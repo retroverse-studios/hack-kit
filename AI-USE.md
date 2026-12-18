@@ -13,13 +13,13 @@ There is no new art or sound. The colours you can pick are the console's own.
 
 ## What I did
 
-I had the idea of letting players change my games, after the *Combat* and *Berzerk* pages and Title Cart did something like it for old cartridges. I asked which changes would be easy, risky or fun, and kept it to the easy ones. I asked for a "Hack now" link beside "Play now" on the game pages. [`JOURNAL.md`](JOURNAL.md) records it as it happened.
+I had the idea of letting players change my games, after the *Combat* and *Berzerk* pages and Title Cart did something like it for old cartridges. I asked which changes would be easy, risky or fun, and kept it to the easy ones. I asked for a "Hack now" link beside "Play now" on the game pages, and chose *Dot & Dash* as the second game. [`JOURNAL.md`](JOURNAL.md) records it as it happened.
 
 ## What AI did not make
 
 The tools: the [dasm](https://dasm-assembler.github.io/) assembler, the [Stella](https://stella-emu.github.io/) emulator, and [6502.ts](https://github.com/6502ts/6502.ts) by Christian Speckner, which is also the emulator inside the page. The licences of the packages the page uses are at its foot.
 
-The knowledge: how the 2600 makes its colours, and the 3E way of switching banks, come from people who worked them out and wrote them down.
+The knowledge: how the 2600 makes its colours, and the 3E and F8 ways of switching banks, come from people who worked them out and wrote them down.
 
 The games the kit changes are my own, made the same way, and each one has its own statement.
 

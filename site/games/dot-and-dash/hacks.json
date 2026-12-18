@@ -1,0 +1,276 @@
+{
+ "id": "dot-and-dash",
+ "name": "Dot & Dash",
+ "blurb": "The arcade courier game. Drive the firm's van round a town of coloured blocks and get each parcel there before the clock runs out.",
+ "site": "https://dot-and-dash.retroverse.studio/",
+ "repo": "https://github.com/retroverse-studios/dot-and-dash",
+ "file": "dot-and-dash.bin",
+ "scheme": "F8",
+ "switches": [
+  "colour"
+ ],
+ "picture": {
+  "scene": "night",
+  "top": 0,
+  "lines": 200
+ },
+ "looks": {
+  "sepia": "Old photograph",
+  "bright": "Bright morning"
+ },
+ "size": 8192,
+ "sha256": "412e5d44cccf54ffdcbffee489b4491642a37baa2a21ccbd10e11b71c1810240",
+ "colours": [
+  {
+   "id": "night",
+   "name": "Town at night",
+   "spans": [
+    {
+     "label": "R0ColN",
+     "offset": 352,
+     "was": "cec6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6c6cec62e24262c2224262c2224262c2224262c22242e2c8e8a848a848a848a848a848a848a848a848a848a848a848a848a8e8aaea6a6a6a6a6a6a6a6a6aea65e54565c5254565c5254565c52545e5c"
+    },
+    {
+     "label": "R1ColN",
+     "offset": 1024,
+     "was": "5e565656565656565656565656565e56aea4a6aca2a4a6aca2a4a6aca2a4a6aca2a4a6aca2a4aeac1e1a141a141a141a141a141a141a141a141a141a141a141a141a1e1a4e4646464646464646464e466e64666c6264666c6264666c62646e6c"
+    },
+    {
+     "label": "R2ColN",
+     "offset": 1632,
+     "was": "8e868686868686868686868686868e864e44464c4244464c4244464c4244464c4244464c42444e4cbebab4bab4bab4bab4bab4bab4bab4bab4bab4bab4bab4bab4babeba1e16161616161e16cec4c6ccc2c4c6ccc2c4c6ccc2c4c6ccc2c4cecc"
+    },
+    {
+     "label": "R3ColN",
+     "offset": 2304,
+     "was": "aeaaa4aaa4aaa4aaa4aaa4aaa4aaaeaacec6c6c6c6c6c6c6c6c6cec66e64666c6264666c62646e6c5e5a545a545a545a545a545a545a545a545a545a545a545a545a545a545a5e5a2e2626262626262626262e268e84868c8284868c82848e8c"
+    }
+   ]
+  },
+  {
+   "id": "day",
+   "name": "Town by day",
+   "spans": [
+    {
+     "label": "R0ColD",
+     "offset": 512,
+     "was": "cecccccccccccccccccccccccccccccccccccecc2e2a2a2e282a2a2e282a2a2e282a2a2e282a2e2e8e8e8a8e8a8e8a8e8a8e8a8e8a8e8a8e8a8e8a8e8a8e8a8e8a8e8e8eaeacacacacacacacacacaeac5e5a5a5e585a5a5e585a5a5e585a5e5e"
+    },
+    {
+     "label": "R1ColD",
+     "offset": 1120,
+     "was": "5e5c5c5c5c5c5c5c5c5c5c5c5c5c5e5caeaaaaaea8aaaaaea8aaaaaea8aaaaaea8aaaaaea8aaaeae1e1e1a1e1a1e1a1e1a1e1a1e1a1e1a1e1a1e1a1e1a1e1a1e1a1e1e1e4e4c4c4c4c4c4c4c4c4c4e4c6e6a6a6e686a6a6e686a6a6e686a6e6e"
+    },
+    {
+     "label": "R2ColD",
+     "offset": 1792,
+     "was": "8e8c8c8c8c8c8c8c8c8c8c8c8c8c8e8c4e4a4a4e484a4a4e484a4a4e484a4a4e484a4a4e484a4e4ebebebabebabebabebabebabebabebabebabebabebabebabebabebebe1e1c1c1c1c1c1e1ccecacacec8cacacec8cacacec8cacacec8cacece"
+    },
+    {
+     "label": "R3ColD",
+     "offset": 2400,
+     "was": "aeaeaaaeaaaeaaaeaaaeaaaeaaaeaeaececccccccccccccccccccecc6e6a6a6e686a6a6e686a6e6e5e5e5a5e5a5e5a5e5a5e5a5e5a5e5a5e5a5e5a5e5a5e5a5e5a5e5a5e5a5e5e5e2e2c2c2c2c2c2c2c2c2c2e2c8e8a8a8e888a8a8e888a8e8e"
+    },
+    {
+     "label": ".drawn lda #$04",
+     "offset": 4879,
+     "was": "04"
+    }
+   ]
+  },
+  {
+   "id": "map",
+   "name": "The map",
+   "spans": [
+    {
+     "label": "R4ColN",
+     "offset": 2912,
+     "was": "848484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848484848484"
+    },
+    {
+     "label": "MapDraw: lda #$0E",
+     "offset": 5969,
+     "was": "0e"
+    }
+   ]
+  },
+  {
+   "id": "van",
+   "name": "The van",
+   "spans": [
+    {
+     "label": ".drawn lda #$1E",
+     "offset": 4944,
+     "was": "1e"
+    },
+    {
+     "label": ".lvdone lda #$1E",
+     "offset": 5225,
+     "was": "1e"
+    }
+   ]
+  },
+  {
+   "id": "traffic",
+   "name": "Cars",
+   "spans": [
+    {
+     "label": "CarCol",
+     "offset": 6205,
+     "was": "46ac0ec8"
+    }
+   ]
+  },
+  {
+   "id": "clock",
+   "name": "Clock and score",
+   "spans": [
+    {
+     "label": "JobCol",
+     "offset": 6233,
+     "was": "1ec8"
+    },
+    {
+     "label": ".clock lda #$44",
+     "offset": 4783,
+     "was": "44"
+    },
+    {
+     "label": ".drawn lda #$0E",
+     "offset": 5060,
+     "was": "0e"
+    },
+    {
+     "label": ".lvdone lda #$0E",
+     "offset": 5299,
+     "was": "0e"
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "name": "Title screen",
+   "spans": [
+    {
+     "label": "TitleCol",
+     "offset": 5779,
+     "was": "1a1c1e2e3ec6c8caccce16181a1c1e36383a3c3e"
+    }
+   ]
+  }
+ ],
+ "numbers": [
+  {
+   "id": "time",
+   "name": "Clock for each parcel",
+   "unit": "marks",
+   "min": 5,
+   "max": 24,
+   "note": "How many marks the clock bar starts with, to collect and again to deliver. The bar has room for 24.",
+   "offset": 5998,
+   "was": 20,
+   "more": [
+    6026
+   ]
+  }
+ ],
+ "locks": [
+  {
+   "id": "pace",
+   "name": "The clock speeds up",
+   "note": "Each delivery makes the clock run a little faster, down to a floor that the level sets. Never leaves it at the level's starting speed.",
+   "options": [
+    {
+     "id": "shipped",
+     "name": "After each delivery"
+    },
+    {
+     "id": "never",
+     "name": "Never",
+     "fill": 255
+    }
+   ],
+   "spans": [
+    {
+     "label": "LevFloor",
+     "offset": 5808,
+     "was": "683830"
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "title",
+   "name": "Title",
+   "route": [
+    [
+     60,
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "night",
+   "name": "Night",
+   "route": [
+    [
+     60,
+     ""
+    ],
+    [
+     4,
+     "F"
+    ],
+    [
+     90,
+     ""
+    ]
+   ]
+  },
+  {
+   "id": "map",
+   "name": "Map",
+   "route": [
+    [
+     60,
+     ""
+    ],
+    [
+     4,
+     "F"
+    ],
+    [
+     90,
+     ""
+    ],
+    [
+     30,
+     "F"
+    ]
+   ]
+  },
+  {
+   "id": "day",
+   "name": "Day",
+   "route": [
+    [
+     60,
+     ""
+    ],
+    [
+     4,
+     "F"
+    ],
+    [
+     90,
+     ""
+    ],
+    [
+     30,
+     "B"
+    ]
+   ]
+  }
+ ]
+}

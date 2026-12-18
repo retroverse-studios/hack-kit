@@ -9,7 +9,7 @@ const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag)
 const id = new URLSearchParams(location.search).get('game') || 'last-spur';
 if (!/^[a-z0-9-]+$/.test(id)) throw new Error('bad game name');
 
-let list, rom, hack, shownDeep = '', playing = false, playedLink = null;
+let list, rom, hack, shownDeep = '', playing = false, playedLink = null, bw = false;
 
 // ---------- the scenes, drawn by a worker
 const scenes = new Worker('scenes.js');
@@ -68,10 +68,10 @@ function slider(label, min, max, get, set, show = (v) => v) {
 const syncs = [];
 function controls() {
   const looks = $('#looks'), colours = $('#colours'), numbers = $('#numbers'), locks = $('#locks');
-  for (const [k, l] of Object.entries(LOOKS)) looks.append(el('button', { type: 'button', class: 'btn', onclick: () => {
+  for (const [k, l] of Object.entries(LOOKS)) looks.append(el('button', { type: 'button', class: 'btn', 'data-look': k, onclick: () => {
     for (const g of list.colours) hack.colours[g.id] = { tint: 'none', turn: 0, light: 0, ...l.set };
     syncs.forEach((f) => f()); changed();
-  } }, l.name));
+  } }, list.looks?.[k] ?? l.name));
 
   for (const g of list.colours) {
     const c = () => hack.colours[g.id];
@@ -107,8 +107,9 @@ async function play() {
   if (!player) player = window.Player.mount({ canvas: $('#tv'), worker: 'emulator.js', keys: $('#screen') });
   else await player.stop();
   await player.start(bytes, { scheme: list.scheme });
+  player.colour(bw);
   playing = true; playedLink = toLink(list, hack);
-  $('#cover').hidden = true; $('#reset').disabled = $('#select').disabled = false; $('#again').disabled = false;
+  $('#cover').hidden = true; $('#reset').disabled = $('#select').disabled = $('#bw').disabled = false; $('#again').disabled = false;
   $('#again').classList.remove('due'); $('#again-note').hidden = true;
   $('#screen').focus();
 }
@@ -155,6 +156,11 @@ async function start() {
   $('#power').addEventListener('click', () => { $('#power').disabled = true; $('#status').textContent = 'Starting the cartridge…'; play().catch((e) => { $('#power').disabled = false; $('#status').textContent = 'The emulator could not start: ' + e.message; }); });
   $('#again').addEventListener('click', () => play());
   hold($('#reset'), (d) => player?.reset(d)); hold($('#select'), (d) => player?.select(d));
+  // the Colour/B&W switch, for a game that reads it; it stays where it is put
+  if (list.switches?.includes('colour')) {
+    $('#bw').hidden = false;
+    $('#bw').addEventListener('click', () => { bw = !bw; player?.colour(bw); $('#bw').textContent = bw ? 'B&W' : 'COLOUR'; $('#bw').setAttribute('aria-pressed', bw); $('#screen').focus(); });
+  }
   let sound = true; $('#sound').addEventListener('click', () => { sound = !sound; player?.sound(sound); $('#sound').textContent = sound ? 'Sound on' : 'Sound off'; });
   $('#save').addEventListener('click', save); $('#copy').addEventListener('click', copy); $('#suggest').addEventListener('click', suggest);
   $('#plain').addEventListener('click', () => { hack = plain(list); syncs.forEach((f) => f()); changed(); });

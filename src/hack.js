@@ -51,11 +51,12 @@ export function changes(list, hack) {
   for (const n of list.numbers) {
     const v = hack.numbers?.[n.id]; if (v == null) continue;
     if (!(Number.isInteger(v) && v >= n.min && v <= n.max)) throw new Error(`${n.name} must be from ${n.min} to ${n.max}`);
-    out.push([n.offset, Uint8Array.of(v), Uint8Array.of(n.was)]);
+    for (const at of [n.offset, ...(n.more ?? [])]) out.push([at, Uint8Array.of(v), Uint8Array.of(n.was)]);
   }
   for (const l of list.locks) {
     const o = l.options.find((x) => x.id === hack.locks?.[l.id]); if (!o) continue;
-    for (const s of l.spans) { const was = fromHex(s.was); out.push([s.offset, o.at == null ? was : was.map(() => was[o.at]), was]); }
+    // an option either holds the whole table at one of its own entries (at), or fills it with one value (fill)
+    for (const s of l.spans) { const was = fromHex(s.was); out.push([s.offset, o.fill != null ? was.map(() => o.fill) : o.at != null ? was.map(() => was[o.at]) : was, was]); }
   }
   return out;
 }

@@ -30,10 +30,12 @@ export async function rig(rom, { scheme = '3E', pal = false } = {}) {
   pia.ram.fill(0); board.boot(); pia.ram.fill(0);
   const j = [board.getJoystick0(), board.getJoystick1()].map((k) => ({ U: k.getUp(), D: k.getDown(), L: k.getLeft(), R: k.getRight(), F: k.getFire() }));
   const cp = board.getControlPanel();
-  // keys is a string of U D L R F for the left joystick, with S for SELECT and T for RESET
+  // keys is a string of U D L R F for the left joystick, with S for SELECT, T for RESET and
+  // B for the Colour/B&W switch set to B&W
   s.press = (keys = '') => {
     for (const k of 'UDLRF') j[0][k].toggle(keys.includes(k));
     cp.getSelectSwitch().toggle(keys.includes('S')); cp.getResetButton().toggle(keys.includes('T'));
+    cp.getColorSwitch().toggle(keys.includes('B'));
   };
   while (board._subClock) board._cycle();
   s.tickLine = () => {
@@ -43,10 +45,11 @@ export async function rig(rom, { scheme = '3E', pal = false } = {}) {
   // to the end of the frame, or 400 lines if the program has stopped making them
   s.step = () => { s.newFrame = false; let g = 0; while (!s.newFrame && g++ < 400 && !s.crashed) s.tickLine(); return s.newFrame; };
   s.run = (n, keys) => { if (keys !== undefined) s.press(keys); for (let i = 0; i < n && !s.crashed; i++) s.step(); };
-  // change bytes of the cartridge while it runs: 3E keeps a copy of each 2K bank
+  // change bytes of the cartridge while it runs: 3E keeps a copy of each 2K bank, F8 its two 4K banks
   s.poke = (offset, bytes) => {
     if (cart._banks) for (let i = 0; i < bytes.length; i++) { const o = offset + i; cart._banks[o >> 11][o & 0x7ff] = bytes[i]; }
-    else throw new Error('poke knows only 3E cartridges so far');
+    else if (cart._bank0 && cart._bank1 && !cart._bank2) for (let i = 0; i < bytes.length; i++) { const o = offset + i; cart[o >> 12 ? '_bank1' : '_bank0'][o & 0xfff] = bytes[i]; }
+    else throw new Error('poke knows only 3E and F8 cartridges so far');
   };
   // everything as it is now, to come back to later
   s.save = () => {

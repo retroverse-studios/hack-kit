@@ -27,6 +27,7 @@ window.Player = {
       },
       reset(d) { s.getControlPanel().reset().toggle(d); },
       select(d) { s.getControlPanel().select().toggle(d); },
+      colour(bw) { s.getControlPanel().color().toggle(bw); },
       sound(on) { s.setVolume(on ? VOLUME : 0); },
       resize() { s.resize(); },
       stop() { return s.stop(); },

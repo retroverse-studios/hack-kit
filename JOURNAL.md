@@ -47,3 +47,29 @@ The model looked at how Title Cart and the *Mind the Walls* patch page were made
 The repo went up as `retroverse-studios/hack-kit`, public, with GitHub Pages publishing `site/` at `hack-kit.retroverse.studio`, the DNS record Michael had added. The browser test passed against the live site over HTTPS. Seeing a picture of the landing page, the model made the strip of looks full width, since it had been squeezed beside the text.
 
 Michael then asked for the link on Last Spur's own page: "So now we can Play, Read (multiple), Download, Hack and Listen, lots of ways to interact." A **Hack It** button went beside **Download** at the top of last-spur.retroverse.studio, opening this page with Last Spur loaded.
+
+## 2026-12-19, session 2: Dot & Dash joins
+
+### 1. Which game next
+
+Michael asked to add the next game. The model offered four with a finished ROM and a landing page (Dot & Dash, Wake Diver, County Seat, Stake & Claim) and recommended Dot & Dash, whose town of coloured blocks shows a change at once. He chose it. Only the arcade game: the 32K open-world cartridge is left for later.
+
+### 2. What is safe in Dot & Dash
+
+The model read `arcade/src/dotdash.asm`, all of it, and the room tables made by `tools/make_rooms.py`.
+
+- **Colours.** Each room has a night table and a day table, one colour for each two-line step of the picture; the map has one table, which day and night share. The car's colour per room, the clock bar's colours and the title's rows are tables too. Other colours are set inside instructions: the yellow van (`lda #$1E`, once in play and once on the title), the grey day sky, the red of a short clock, the white of the score and of the parcel on the map. Each was checked to be stored only to a colour register. Seven groups: town at night, town by day, the map, the van, cars, clock and score, title. The people on the pavements are the van's and the car's missiles, so they take those colours.
+- **The clock.** Each leg starts at 20 marks, set in two places (`Collect` and `Deliver`), so the kit learned to change a number in more than one place. The bar has room for 24, so that is the top; 5 is the bottom.
+- **Speeding up.** Each delivery makes the clock faster down to a floor per level (`LevFloor`). Filled with 255, the floor is never reached and the clock keeps the level's starting speed. Locks learned `fill` for this.
+- **Left out.** The number of lives shares its `lda #3` with the van's facing, so changing it would turn the van into garbage. The car's speed changes how it wraps and bumps. Neither is in.
+
+### 3. What the kit had to learn
+
+- **F8.** Dot & Dash is an 8K F8 cartridge. Its listing counts from `$E000`, so a game can now say where its listing starts (`origin`). The console with no window learned to change bytes in F8's two 4K banks while it runs.
+- **Tables across lines.** `TitleCol: .byte …` has its first bytes on the label's line and more on the lines after. The list tool used to stop after the first line; now it reads on. Last Spur's list came out byte for byte the same.
+- **The Colour/B&W switch.** Day is the B&W position. The scenes press it to draw the day town, and the page shows a COLOUR / B&W button for a game that reads the switch.
+- **Look names.** "Sepia frontier" suits a Western, not a courier van, so a game may rename the ready-made looks: here "Old photograph" and "Bright morning".
+
+### 4. Checks
+
+`make test` played both games: Dot & Dash for about 3,500 frames with each look, the shortest clock, the clock that never speeds up and a mixed hack, beside the shipped cartridge. Every frame had the same number of lines as the shipped game's, and nothing crashed. The browser test now takes any game and passed for both. A picture of the page in play showed a pink van in the day town after pressing B&W. One thing the tests cannot show is "never speeds up": the random presses do not deliver parcels, so it rests on the reading of the source.

@@ -1,0 +1,48 @@
+{
+  "name": "Dot & Dash",
+  "blurb": "The arcade courier game. Drive the firm's van round a town of coloured blocks and get each parcel there before the clock runs out.",
+  "site": "https://dot-and-dash.retroverse.studio/",
+  "repo": "https://github.com/retroverse-studios/dot-and-dash",
+  "rom": "../dot-and-dash/arcade/build/dotdash.bin",
+  "listing": "../dot-and-dash/arcade/build/dotdash.lst",
+  "scheme": "F8",
+  "origin": "$E000",
+  "file": "dot-and-dash.bin",
+  "switches": ["colour"],
+  "picture": { "scene": "night", "top": 0, "lines": 200 },
+  "looks": { "sepia": "Old photograph", "bright": "Bright morning" },
+  "colours": [
+    { "id": "night", "name": "Town at night", "tables": ["R0ColN", "R1ColN", "R2ColN", "R3ColN"] },
+    { "id": "day", "name": "Town by day", "tables": ["R0ColD", "R1ColD", "R2ColD", "R3ColD",
+      { "label": ".drawn", "line": "lda #$04", "byte": 1 }] },
+    { "id": "map", "name": "The map", "tables": ["R4ColN", { "label": "MapDraw:", "line": "lda #$0E", "byte": 1 }] },
+    { "id": "van", "name": "The van", "tables": [
+      { "label": ".drawn", "line": "lda #$1E", "byte": 1 },
+      { "label": ".lvdone", "line": "lda #$1E", "byte": 1 }] },
+    { "id": "traffic", "name": "Cars", "tables": ["CarCol"] },
+    { "id": "clock", "name": "Clock and score", "tables": ["JobCol",
+      { "label": ".clock", "line": "lda #$44", "byte": 1 },
+      { "label": ".drawn", "line": "lda #$0E", "byte": 1 },
+      { "label": ".lvdone", "line": "lda #$0E", "byte": 1 }] },
+    { "id": "title", "name": "Title screen", "tables": ["TitleCol"] }
+  ],
+  "numbers": [
+    { "id": "time", "name": "Clock for each parcel", "unit": "marks", "min": 5, "max": 24,
+      "places": [{ "label": "Collect:", "line": "lda #20", "byte": 1 }, { "label": "Deliver:", "line": "lda #20", "byte": 1 }],
+      "note": "How many marks the clock bar starts with, to collect and again to deliver. The bar has room for 24." }
+  ],
+  "locks": [
+    { "id": "pace", "name": "The clock speeds up", "tables": ["LevFloor"],
+      "note": "Each delivery makes the clock run a little faster, down to a floor that the level sets. Never leaves it at the level's starting speed.",
+      "options": [
+        { "id": "shipped", "name": "After each delivery" },
+        { "id": "never", "name": "Never", "fill": 255 }
+      ] }
+  ],
+  "scenes": [
+    { "id": "title", "name": "Title", "route": [[60, ""]] },
+    { "id": "night", "name": "Night", "route": [[60, ""], [4, "F"], [90, ""]] },
+    { "id": "map", "name": "Map", "route": [[60, ""], [4, "F"], [90, ""], [30, "F"]] },
+    { "id": "day", "name": "Day", "route": [[60, ""], [4, "F"], [90, ""], [30, "B"]] }
+  ]
+}
